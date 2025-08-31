@@ -33,9 +33,18 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# JWT keys and authentication secrets
+scripts/jwt-keys-backup.txt
+**/jwt-keys-backup.txt
+
 # vercel
 .vercel
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Better Auth database
+better-auth.db
+better-auth.db-journal
+better-auth.db-wal

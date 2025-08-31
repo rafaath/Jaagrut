@@ -1,0 +1,90 @@
+import Google from "@auth/core/providers/google";
+import { convexAuth } from "@convex-dev/auth/server";
+import { QueryCtx, MutationCtx } from "./_generated/server";
+
+// Google OAuth configuration - Simple and correct
+export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
+  providers: [Google],
+});
+
+// Helper function to get the current user with profile
+export async function getCurrentUser(ctx: QueryCtx | MutationCtx) {
+  const identity = await ctx.auth.getUserIdentity();
+  if (!identity) {
+    return null;
+  }
+
+  // Get user from auth tables
+  const user = await ctx.db
+    .query("users")
+    .filter((q) => q.eq(q.field("email"), identity.email))
+    .first();
+
+  if (!user) {
+    return null;
+  }
+
+  // Get user profile
+  const profile = await ctx.db
+    .query("userProfiles")
+    .withIndex("by_userId", (q) => q.eq("userId", user._id))
+    .first();
+
+  if (!profile) {
+    // In query context, we can't create a profile
+    // Return user without profile data
+    return null;
+  }
+
+  return {
+    ...user,
+    ...profile,
+    _id: user._id,
+  } as any;
+}
+
+export async function requireUser(ctx: QueryCtx | MutationCtx) {
+  const user = await getCurrentUser(ctx);
+  if (!user) {
+    throw new Error("Unauthorized: Authentication required");
+  }
+  return user as any;
+}
+
+export async function requireRole(
+  ctx: QueryCtx | MutationCtx,
+  roles: Array<"student" | "teacher" | "admin">
+) {
+  const user = await requireUser(ctx);
+  if (!roles.includes(user.role)) {
+    throw new Error(
+      `Unauthorized: Required role ${roles.join(" or ")}, but user has role ${user.role}`
+    );
+  }
+  return user as any;
+}
+
+export async function requireAdmin(ctx: QueryCtx | MutationCtx) {
+  return requireRole(ctx, ["admin"]);
+}
+
+export async function requireTeacher(ctx: QueryCtx | MutationCtx) {
+  return requireRole(ctx, ["teacher", "admin"]);
+}
+
+export async function canAccessBatch(
+  ctx: QueryCtx | MutationCtx,
+  batchId: string
+): Promise<boolean> {
+  const user = await getCurrentUser(ctx) as any;
+  if (!user) return false;
+
+  if (user.role === "admin") return true;
+
+  if (user.role === "teacher") {
+    const batch = await ctx.db.get(batchId as any);
+    if (batch && (batch as any).createdBy === user._id) return true;
+  }
+
+  return user.batchIds?.includes(batchId as any) || false;
+}

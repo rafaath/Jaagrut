@@ -1,0 +1,62 @@
+Jaagrut: MVP Release 1 — Advisor Brief
+Engagement-first learning platform — simple now, scalable later
+Thank you
+Thank you for taking time to review this brief. Your feedback will help us build a lean, reliable learning platform that truly helps students and teachers.
+Purpose of the Software (Plain English)
+Jaagrut is a simple online layer that students use after class. It shows what to learn (Learning Objectives), provides quick quizzes with explanations, marks each objective as Green/Yellow/Red based on performance, and lets everyone search a shared library of solved doubts (Knowledge Base).
+Philosophy: engagement before monetisation. Anybody can learn for free. If you’re meritorious (top performers with consistent progress), you can redeem points to access paid help. We call this “Fair, not welfare.” Those who need more support can choose paid options like teacher-graded tests and live sessions (introduced in later releases).
+How We Build
+We ship in thin, complete releases. Each release is usable by students and teachers on its own and adds value without breaking the core loop.
+Release Plan (each stage is useful on its own):
+Release	What it adds (one line)
+R1 (Weeks 0–4)	Walking skeleton: LO catalog → LO quiz (auto-graded) → R/G/Y mastery → KB (read-only)
+R2 (5–8)	Teacher Quizzes unlocked post-lesson; assign to batch; schedules & attempt limits; default per-question feedback
+R3 (9–12)	Teacher-graded chapter & written tests (Paid Lite/Pro), with rubrics and moderation
+R4 (13–16)	Spaced repetition (flashcards); due/overdue on dashboard
+R5 (17–20)	Mock/combined exams; speed vs accuracy analytics
+R6 (21–24)	Live doubt sessions (Paid Lite); transcripts & point redemption
+R7 (25–28)	Live classes (Paid Pro) linked to LOs; attendance/recordings
+R8 (29–32)	Merit & Points: certify answers, sponsor pool, top-decile unlocks
+R9 (33–36)	Prediction v1: score bands + teacher override
+R10 (37–44)	Mobile apps & offline quizzes; push notifications
+Monetisation is introduced later (R3+ and R6+), after strong usage patterns are established. The Knowledge Base remains visible to everyone throughout.
+Release 1 (Weeks 0–4): What’s Included
+Goal: deliver a complete learning loop with minimal moving parts.
+For Students
+Login with Google; pick Subject → see Learning Objectives (LOs).
+Open materials (PPT/PDF/links) attached to each LO.
+Take a short LO quiz (MCQ/numeric) with per-question explanations.
+See your mastery dot turn Green/Yellow/Red and a short “fix next” list.
+Search the Knowledge Base (KB) for teacher-certified solutions (read-only in R1).
+For Teachers
+Create Batch/Subject/Chapters/LOs.
+Upload materials; create LO quizzes with answers/explanations.
+See basic analytics: attempts, correct %, common mistakes.
+For Admins
+Add users and assign them to batches.
+Set plan tiers (Free, Paid Lite, Paid Pro) manually; no online payments in R1.
+View audit logs; export simple reports.
+Key Policies & Philosophy
+Engagement before monetisation: build genuine usage first.
+Knowledge Base (KB): full visibility to all users to maximise learning reach.
+Paid items (from later releases): teacher-graded tests (R3+) and live teacher time (R6+/R7+).
+Merit unlocks (Fair, not welfare): top-decile students with ≥65% recent LO mastery can redeem points to access paid help for free; donors can sponsor points for merit-only distribution.
+Admin-only plan changes in MVP: parents see plan info and contact admin.
+Minimal Tech for R1
+Frontend: Next.js (React) + Tailwind.
+Backend: FastAPI (Python) or NestJS (Node) — pick one; Python preferred for future AI.
+Database: PostgreSQL; file storage: S3-compatible.
+Search: Postgres full-text (vector search later).
+Hosting: simple managed platform (no Kubernetes in R1).
+Security: Google OAuth login, HTTPS, roles (Student/Teacher/Admin), audit logs, backups.
+Week-4 Success Targets
+≥60% of new students finish one LO quiz on first visit.
+First Green/Yellow/Red in ≤10 minutes.
+≥70% of active students click at least one material link.
+Reliability: ≥99% crash-free sessions; p95 quiz submit < 800 ms.
+Advisor Asks
+Any red flags in the minimal stack? (Next.js + FastAPI + Postgres + S3 on a managed host)
+Are the R1 success targets realistic for 4 weeks?
+Is the R1 scope simple enough yet useful? What would you add/remove?
+Security quick pass: any obvious holes for student data at this stage?
+Contact: Jaagrut Advisory Board — Draft as of 20 Aug 2025 (Asia/Kolkata)
